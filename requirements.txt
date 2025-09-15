@@ -1,0 +1,38 @@
+# Core Framework
+fastapi==0.112.2
+uvicorn==0.30.6
+pydantic==2.9.2
+python-dotenv==1.0.1
+typer==0.12.5
+rich==13.8.0
+httpx==0.27.2
+
+# Agentic AI
+langgraph==0.2.33
+langchain==0.2.16
+langchain-openai==0.1.25
+openai==1.44.0
+tiktoken==0.7.0
+
+# Database
+sqlalchemy==2.0.28
+alembic==1.13.1
+
+# Speech Processing
+gTTS==2.5.1
+SpeechRecognition==3.10.1
+
+# Email and SMS
+python-jose==3.3.0
+passlib==1.7.4
+python-multipart==0.0.9
+emails==0.6
+
+# Testing
+pytest==8.1.1
+pytest-cov==4.1.0
+
+# Development
+ruff==0.3.3
+black==24.3.0
+mypy==1.9.0

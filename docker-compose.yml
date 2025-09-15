@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - ENVIRONMENT=development
+      - DEBUG=true
+      - DATABASE_URL=sqlite:///./travel_bookings.db
+      # Add your API keys here for development
+      - OPENAI_API_KEY=
+      - AMADEUS_API_KEY=
+      - AMADEUS_API_SECRET=
+      - BOOKING_API_KEY=
+      - STRIPE_SECRET_KEY=
+      - STRIPE_PUBLIC_KEY=
+      - SMTP_SERVER=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_USERNAME=
+      - SMTP_PASSWORD=
+      - FROM_EMAIL=
+      - TWILIO_ACCOUNT_SID=
+      - TWILIO_AUTH_TOKEN=
+      - TWILIO_FROM_NUMBER=
+      - GOOGLE_API_KEY=
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Add more services as needed (e.g., Redis for caching)
+  # redis:
+  #   image: redis:alpine
+  #   ports:
+  #     - "6379:6379"

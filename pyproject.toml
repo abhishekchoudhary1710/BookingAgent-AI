@@ -1,0 +1,32 @@
+[project]
+name = "booking-agent"
+version = "0.1.0"
+description = "AI Travel Booking Agent that handles natural language requests for flights and hotels"
+authors = [{name = "ibyte"}]
+readme = "README.md"
+requires-python = ">=3.9"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["booking_agent"]

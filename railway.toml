@@ -1,0 +1,28 @@
+[build]
+builder = "nixpacks"
+watchPatterns = ["src/**/*.py", "requirements.txt"]
+
+[deploy]
+startCommand = "uvicorn src.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
+[deploy.env]
+PYTHON_VERSION = "3.11"
+PORT = "8000"
+
+# Enable CORS for development
+CORS_ORIGINS = "*"
+
+# Set environment to production
+ENVIRONMENT = "production"
+
+# Enable debug mode (set to false in production)
+DEBUG = "false"
+
+# Set reasonable resource limits
+[deploy.resources]
+memory = 512
+cpu = 0.5
